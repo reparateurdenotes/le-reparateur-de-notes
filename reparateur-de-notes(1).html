@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Atelier du Réparateur de Notes – Saint-Étienne</title>
+  <meta name="description" content="Atelier pédagogique de restauration d'instruments à vent à Saint-Étienne. Saxophones, clarinettes, flûtes, hautbois. Stages, vente, déplacements Auvergne-Rhône-Alpes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bronze: #B87333;
+      --bronze-light: #D49040;
+      --bronze-pale: #F0DFC0;
+      --encre: #1A1208;
+      --brun: #2C1F0A;
+      --ivoire: #FDF8F0;
+      --ivoire-sombre: #F4EDE0;
+      --texte: #2C2416;
+      --texte-muted: #7A6A56;
+      --border: rgba(90,60,20,0.15);
+      --radius: 10px;
+      --shadow: 0 2px 12px rgba(26,18,8,0.10);
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--ivoire-sombre);
+      color: var(--texte);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--encre);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--bronze);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--bronze);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 0;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: 14px 14px;
+      color: rgba(253,248,240,0.65);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--bronze);
+    }
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--encre);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .hero-staff {
+      position: absolute;
+      left: 0; right: 0; bottom: 30px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .hero-sax {
+      position: absolute;
+      right: 2rem; top: 1.5rem;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--bronze);
+      color: var(--encre);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      color: var(--ivoire);
+      line-height: 1.12;
+      margin-bottom: 0.6rem;
+    }
+    .hero h1 span { color: var(--bronze); }
+    .hero-sub {
+      font-size: 14px;
+      color: #C9B99A;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--bronze);
+      color: var(--encre);
+      border: none;
+      padding: 11px 22px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--bronze-light); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ivoire);
+      border: 1px solid rgba(253,248,240,0.35);
+      padding: 10px 22px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(253,248,240,0.7); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ── ACTU ── */
+    .actu-card {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .actu-date {
+      font-size: 11px;
+      color: var(--bronze);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .actu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 8px;
+    }
+    .actu-body {
+      font-size: 14px;
+      color: var(--texte-muted);
+      line-height: 1.7;
+    }
+
+    /* ── PARTENAIRES ── */
+    .partenaires-section { margin-top: 1.5rem; }
+    .partenaires-label { font-size: 11px; color: var(--texte-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12px;
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      color: var(--texte-muted);
+      padding: 5px 12px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 1.5rem;
+    }
+    .service-card {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 13px;
+      color: var(--texte-muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .service-price {
+      font-size: 12px;
+      color: var(--bronze);
+      font-weight: 600;
+    }
+    .service-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+    .service-note {
+      background: var(--brun);
+      color: var(--bronze-pale);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .service-note strong { color: var(--bronze); }
+
+    /* ── INSTRUMENTS ── */
+    .instr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 1rem;
+    }
+    .instr-card {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .instr-img {
+      height: 110px;
+      background: var(--brun);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+    .instr-body { padding: 14px; }
+    .instr-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 4px;
+    }
+    .instr-detail {
+      font-size: 12px;
+      color: var(--texte-muted);
+      margin-bottom: 10px;
+    }
+    .instr-price { font-size: 16px; font-weight: 600; color: var(--bronze); }
+    .badge-new {
+      display: inline-block;
+      background: var(--bronze);
+      color: var(--encre);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .instr-note {
+      font-size: 13px;
+      color: var(--texte-muted);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    /* ── STAGES ── */
+    .stage-card {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bronze);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .stage-num {
+      font-size: 11px;
+      color: var(--bronze);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .stage-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 8px;
+    }
+    .stage-desc {
+      font-size: 13px;
+      color: var(--texte-muted);
+      line-height: 1.7;
+    }
+    .stage-cta { margin-top: 1.5rem; }
+
+    /* ── CONTACT ── */
+    .contact-block {
+      background: var(--ivoire);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .ali-row {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ali-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--brun);
+      border: 2px solid var(--bronze);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bronze);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ali-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 3px;
+    }
+    .ali-role {
+      font-size: 11px;
+      color: var(--bronze);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .ali-bio {
+      font-size: 13px;
+      color: var(--texte-muted);
+      line-height: 1.7;
+    }
+    .info-rows { display: flex; flex-direction: column; gap: 0; }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { color: var(--bronze); font-size: 18px; width: 24px; flex-shrink: 0; margin-top: 1px; }
+    .info-label { color: var(--texte-muted); width: 110px; flex-shrink: 0; font-size: 13px; }
+    .info-val { color: var(--texte); }
+    .info-val a { color: var(--bronze); text-decoration: none; }
+    .info-val a:hover { text-decoration: underline; }
+
+    /* ── FORMULAIRE ── */
+    .form-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 1rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texte-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      color: var(--texte);
+      background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(184,115,51,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      margin-top: 1rem;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .form-note { font-size: 12px; color: var(--texte-muted); }
+    .form-success {
+      display: none;
+      background: #EAF3DE;
+      border: 1px solid #639922;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #3B6D11;
+      margin-top: 1rem;
+    }
+
+    /* ── MAP HINT ── */
+    .map-hint {
+      margin-top: 1.5rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .map-hint-inner {
+      background: var(--brun);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .map-hint-inner p { color: #C9B99A; font-size: 14px; margin-bottom: 10px; }
+    .map-hint-inner a {
+      display: inline-block;
+      background: var(--bronze);
+      color: var(--encre);
+      padding: 8px 18px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 2rem 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .page-eyebrow {
+      font-size: 11px;
+      color: var(--bronze);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--texte);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--encre);
+      color: #7A6040;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border-top: 2px solid var(--bronze);
+      margin-top: 3rem;
+    }
+    footer span { color: var(--bronze); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .nav-logo { font-size: 14px; }
+      .nav-links a { padding: 14px 8px; font-size: 11px; }
+      .hero { padding: 2rem 1.25rem 1.75rem; border-radius: 0; }
+      .hero-sax { display: none; }
+      main { padding: 0 1rem 3rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .ali-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="switchSection('accueil'); return false;">♩ Réparateur de Notes</a>
+    <ul class="nav-links">
+      <li><a onclick="switchSection('accueil')" class="active" id="nav-accueil">Accueil</a></li>
+      <li><a onclick="switchSection('services')" id="nav-services">Services</a></li>
+      <li><a onclick="switchSection('vente')" id="nav-vente">Instruments</a></li>
+      <li><a onclick="switchSection('stages')" id="nav-stages">Stages</a></li>
+      <li><a onclick="switchSection('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero" id="hero-block">
+  <svg class="hero-sax" width="200" height="340" viewBox="0 0 200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 12 Q115 35 108 70 Q102 105 96 140 Q90 175 85 210 Q82 240 92 268 Q102 290 115 300 Q132 312 145 300 Q157 288 152 272 Q147 256 136 250 Q124 244 118 232 Q112 220 118 208" stroke="#B87333" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="115" cy="306" r="22" stroke="#B87333" stroke-width="9" fill="none"/>
+    <circle cx="88" cy="152" r="8" stroke="#B87333" stroke-width="4.5" fill="none"/>
+    <circle cx="91" cy="174" r="7" stroke="#B87333" stroke-width="4" fill="none"/>
+    <circle cx="93" cy="195" r="8" stroke="#B87333" stroke-width="4.5" fill="none"/>
+    <path d="M100 12 Q126 6 132 24 Q136 42 108 54" stroke="#B87333" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M108 54 Q118 50 120 62 Q122 75 108 80" stroke="#B87333" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="hero-staff" height="70" viewBox="0 0 900 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="10" x2="900" y2="10" stroke="#B87333" stroke-width="1.2"/>
+    <line x1="0" y1="24" x2="900" y2="24" stroke="#B87333" stroke-width="1.2"/>
+    <line x1="0" y1="38" x2="900" y2="38" stroke="#B87333" stroke-width="1.2"/>
+    <line x1="0" y1="52" x2="900" y2="52" stroke="#B87333" stroke-width="1.2"/>
+    <line x1="0" y1="66" x2="900" y2="66" stroke="#B87333" stroke-width="1.2"/>
+    <text x="20" y="58" fill="#B87333" font-size="48" font-family="serif">𝄞</text>
+  </svg>
+  <div class="hero-badge">Atelier artisanal · Saint-Étienne · Depuis 2011</div>
+  <h1>L'Atelier du<br><span>Réparateur de Notes</span></h1>
+  <p class="hero-sub">Restauration artisanale d'instruments à vent — Saxophones, Clarinettes, Flûtes, Hautbois et plus encore</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="switchSection('contact')">Prendre rendez-vous</button>
+    <button class="btn-ghost" onclick="switchSection('stages')">Découvrir les stages</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ ACCUEIL ══ -->
+  <section class="section active" id="sec-accueil">
+
+    <div class="actu-card">
+      <div class="actu-date">Avril 2026 · Actualité</div>
+      <div class="actu-title">Tout nouveau, tout beau — nouvel atelier en centre-ville !</div>
+      <div class="actu-body">L'atelier a ouvert ses portes au <strong>11 rue Georges Dupré, 42000 Saint-Étienne</strong>. Un espace plus grand, mieux équipé, au cœur de la ville, pour accueillir instruments et musiciens dans les meilleures conditions.</div>
+    </div>
+
+    <div class="actu-card">
+      <div class="actu-date">Ali Dellaoui · Le réparateur</div>
+      <div class="actu-title">Saxophoniste de jazz devenu luthier du souffle</div>
+      <div class="actu-body">Saxophoniste passionné, Ali a voulu comprendre le fonctionnement intime de son instrument. Depuis 2011, il restaure, enseigne et transmet cet art aux quatre coins de la Méditerranée — à Saint-Étienne, Alger et Sousse. Son travail est soutenu par des institutions culturelles françaises et tunisiennes, et par la Protection Judiciaire de la Jeunesse.</div>
+    </div>
+
+    <div class="partenaires-section">
+      <div class="partenaires-label">Soutenu par</div>
+      <div class="pills">
+        <span class="pill">Ville de Saint-Étienne</span>
+        <span class="pill">Ambassade de France en Tunisie</span>
+        <span class="pill">Institut français</span>
+        <span class="pill">Protection Judiciaire de la Jeunesse</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section class="section" id="sec-services">
+    <div class="page-header">
+      <div class="page-eyebrow">Expertise</div>
+      <div class="page-title">Nos services de restauration</div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <div class="service-title">Révision complète</div>
+        <div class="service-desc">Démontage intégral, nettoyage profond, remplacement des tampons, réglage minutieux et test de jeu complet.</div>
+        <div class="service-price">Devis personnalisé</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <div class="service-title">Entretien courant</div>
+        <div class="service-desc">Contrôle des clés et ressorts, huilage des axes, ajustements rapides pour conserver votre instrument en état optimal.</div>
+        <div class="service-price">Tarif juste et transparent</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎷</div>
+        <div class="service-title">Restauration</div>
+        <div class="service-desc">Redressage de corps, soudure de fissures, relaquage — pour redonner une seconde vie aux instruments anciens.</div>
+        <div class="service-price">Sur estimation</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚗</div>
+        <div class="service-title">Déplacement</div>
+        <div class="service-desc">Mobile en Auvergne-Rhône-Alpes : Ali se déplace pour récupérer votre instrument et vous l'apporter réparé.</div>
+        <div class="service-price">Région couverte</div>
+      </div>
+    </div>
+
+    <hr class="service-divider">
+
+    <div class="service-note">
+      <strong>Instruments pris en charge :</strong> Saxophones (soprano, alto, ténor, baryton), Clarinettes (Sib, La, basse), Flûtes traversières, Hautbois, Cors anglais, Bassons et autres bois.<br><br>
+      Le travail est <strong>rapide et soigné</strong>, avec un devis au tarif le plus juste. N'hésitez pas à contacter Ali pour tout renseignement.
+    </div>
+  </section>
+
+  <!-- ══ VENTE ══ -->
+  <section class="section" id="sec-vente">
+    <div class="page-header">
+      <div class="page-eyebrow">Disponibles maintenant</div>
+      <div class="page-title">Instruments à la vente</div>
+    </div>
+
+    <div class="instr-grid">
+      <div class="instr-card">
+        <div class="instr-img">🎷</div>
+        <div class="instr-body">
+          <div class="instr-name">Saxophone Tenor Rollins <span class="badge-new">Neuf</span></div>
+          <div class="instr-detail">État neuf · Garantie incluse</div>
+          <div class="instr-price">1 000 €</div>
+        </div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-img">🎵</div>
+        <div class="instr-body">
+          <div class="instr-name">Clarinette Buffet Crampon Prodige</div>
+          <div class="instr-detail">Révisée & garantie · Bec disponible</div>
+          <div class="instr-price">400 €</div>
+        </div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-img">🎵</div>
+        <div class="instr-body">
+          <div class="instr-name">Clarinette Buffet Crampon E11</div>
+          <div class="instr-detail">Très bon état · Révisée et garantie</div>
+          <div class="instr-price">700 €</div>
+        </div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-img">🎵</div>
+        <div class="instr-body">
+          <div class="instr-name">Clarinette B.C. Sib Légende</div>
+          <div class="instr-detail">Dépôt-vente · Bec disponible sur demande</div>
+          <div class="instr-price">Nous contacter</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="instr-note">D'autres instruments disponibles : flûtes, trompettes et plus encore. Contactez Ali pour la liste complète.</p>
+  </section>
+
+  <!-- ══ STAGES ══ -->
+  <section class="section" id="sec-stages">
+    <div class="page-header">
+      <div class="page-eyebrow">Pédagogie & Formation</div>
+      <div class="page-title">Stages et ateliers</div>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-num">Stage · 3 jours</div>
+      <div class="stage-title">Découverte de votre instrument</div>
+      <div class="stage-desc">Apprenez à démonter, nettoyer et remonter votre propre instrument sous la guidance d'Ali. Une expérience pédagogique unique pour mieux comprendre ce que vous jouez, en prendre soin et développer votre autonomie.</div>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-num">Médiation · Jeunesse</div>
+      <div class="stage-title">Ateliers pour les jeunes</div>
+      <div class="stage-desc">En partenariat avec la Direction Départementale de la Protection Judiciaire de la Jeunesse, des ateliers de découverte pour initier les jeunes aux instruments à vent et à l'art de la lutherie.</div>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-num">Formation · International</div>
+      <div class="stage-title">Former de futurs réparateurs</div>
+      <div class="stage-desc">Ali dispense des formations professionnelles à destination de futurs techniciens d'instruments à vent, à Saint-Étienne, à Alger (Algérie) et à Sousse (Tunisie) — un engagement méditerranéen pour transmettre ce savoir-faire rare.</div>
+    </div>
+
+    <div class="stage-cta">
+      <button class="btn-primary" onclick="switchSection('contact')">Demander des informations sur les stages →</button>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="section" id="sec-contact">
+    <div class="page-header">
+      <div class="page-eyebrow">Nous trouver</div>
+      <div class="page-title">Contact & Localisation</div>
+    </div>
+
+    <div class="contact-block">
+      <div class="ali-row">
+        <div class="ali-avatar">AD</div>
+        <div>
+          <div class="ali-name">Ali Dellaoui</div>
+          <div class="ali-role">Luthier · Réparateur d'instruments à vent</div>
+          <div class="ali-bio">Saxophoniste de jazz et passionné d'artisanat depuis 2011, Ali restaure, enseigne et forme des réparateurs en France et en Méditerranée. Son travail est rapide, soigné, au tarif le plus juste.</div>
+        </div>
+      </div>
+
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <span class="info-label">Adresse</span>
+          <span class="info-val">11 rue Georges Dupré, 42000 Saint-Étienne</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🌐</span>
+          <span class="info-label">Site web</span>
+          <span class="info-val"><a href="https://lereparateurdenotes.wordpress.com/" target="_blank" rel="noopener">lereparateurdenotes.wordpress.com</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🚗</span>
+          <span class="info-label">Déplacements</span>
+          <span class="info-val">Auvergne-Rhône-Alpes — vient récupérer votre instrument</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🌍</span>
+          <span class="info-label">International</span>
+          <span class="info-val">Saint-Étienne · Alger (Algérie) · Sousse (Tunisie)</span>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE DE CONTACT -->
+      <div class="form-section">
+        <div class="form-title">Envoyer un message</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="f-nom">Votre nom</label>
+            <input type="text" id="f-nom" placeholder="Marie Dupont">
+          </div>
+          <div class="form-group">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" placeholder="marie@exemple.fr">
+          </div>
+          <div class="form-group full">
+            <label for="f-sujet">Sujet</label>
+            <select id="f-sujet">
+              <option value="">Choisir un sujet…</option>
+              <option>Demande de devis – Réparation</option>
+              <option>Renseignements – Stage découverte</option>
+              <option>Achat d'un instrument</option>
+              <option>Formation professionnelle</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="f-message">Votre message</label>
+            <textarea id="f-message" placeholder="Décrivez votre instrument, le problème constaté ou votre demande…"></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button class="btn-primary" onclick="submitForm()">Envoyer le message</button>
+          <span class="form-note">Réponse sous 48h</span>
+        </div>
+        <div class="form-success" id="form-success">
+          ✓ Message envoyé ! Ali vous répondra dans les plus brefs délais.
+        </div>
+      </div>
+    </div>
+
+    <div class="map-hint">
+      <div class="map-hint-inner">
+        <p>📍 11 rue Georges Dupré — 42000 Saint-Étienne</p>
+        <a href="https://maps.google.com/?q=11+rue+Georges+Dupré+42000+Saint-Étienne" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>L'Atelier du Réparateur de Notes</span> · 11 rue Georges Dupré · 42000 Saint-Étienne · Depuis 2011<br>
+  <span style="color:#4A3520; margin-top:6px; display:block;">Restauration artisanale d'instruments à vent</span>
+</footer>
+
+<script>
+  function switchSection(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const sec = document.getElementById('sec-' + name);
+    const nav = document.getElementById('nav-' + name);
+    if (sec) sec.classList.add('active');
+    if (nav) nav.classList.add('active');
+    document.getElementById('hero-block').style.display = name === 'accueil' ? '' : 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function submitForm() {
+    const nom = document.getElementById('f-nom').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const message = document.getElementById('f-message').value.trim();
+    if (!nom || !email || !message) {
+      alert('Merci de remplir au moins votre nom, votre email et votre message.');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('f-nom').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-sujet').value = '';
+    document.getElementById('f-message').value = '';
+  }
+</script>
+
+</body>
+</html>
